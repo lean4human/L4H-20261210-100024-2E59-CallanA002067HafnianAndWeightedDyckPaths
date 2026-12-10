@@ -24,6 +24,30 @@
           "value": "这两条恒等式用加权完美匹配和加权 Dyck 路径分别解释同一个二项式递推数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed handles n = 0. The unique empty matching and empty Dyck word each contribute one by the empty-product convention, while the first recurrence sum contains only k = 0.",
+        "correspondence": {
+          "conclusion": "The recurrence has a solution, and every solution satisfies both positive equalities at every natural index, including zero.",
+          "correspondence": "The Lean index n + 1 is the positive source index, and the range n + 1 and the factor a(n - k) give the same bounds and term as the source equation. Zero-based vertex and step indices are converted to one-based labels.",
+          "definitions": "The target uses complete-graph perfect matchings with the smaller one-based label as edge weight, and Dyck words with products of one-based rise positions and heights after the rise.",
+          "hypotheses": "The domain is natural-valued sequences on the natural numbers. The sequence hypothesis gives a(0) = 1 and the binomial recurrence at every positive index.",
+          "reviewer": "site-review-Pyfsva_kTY-g9uPhzGA9cJW_AD47pf7JZe0NfyVGKFU",
+          "scope": "The frozen target combines the two consecutive conjectures from the same Callan comment. The stated path example and the position-plus-height observation explain the weights used in the second conjecture.",
+          "source_statement": "The OEIS heading and PARI definition fix the recurrence and the initial term. The two unnumbered paragraphs of Callan’s dated comment state the hafnian and Dyck path identities."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the recurrence and both combinatorial sums locally. The fixed TrureTuring result has matching definitions and a conclusion of the same shape.",
+        "domains": "The indices, vertex labels, heights, sequence values and weights are natural numbers. Matchings span Fin (2 * n), and paths are Dyck words of semilength n.",
+        "evidence": {
+          "audit_sha256": "738d76a9c359434e782aaebd3b6296b25d6db5f848147ab9b03cd8eaa2762f24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f90bbc374a53ac3e51c75fd33db421ef6a9b408cfbd5e1a40c1954c6fde8d59f"
+        },
+        "nonvacuity": "The existential conjunct demands a sequence satisfying the recurrence and seed. Each right-hand family also has an object at every natural index, using consecutive pairs and a rise-then-fall path.",
+        "preparer": "site-publication-045505d87d8cd02aeff4d16867c47c8a03669691",
+        "reviewer": "site-review-Pyfsva_kTY-g9uPhzGA9cJW_AD47pf7JZe0NfyVGKFU",
+        "source_sha256": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d",
+        "target_digest": "3100202518ee67a8c2f1d4d33026f2bfdeff95a28962806fbdcaba5ac7fd1faf"
+      },
       "source": {
         "authors": [
           "David Callan"
@@ -34,7 +58,7 @@
         "revision": "045505d87d8cd02aeff4d16867c47c8a03669691",
         "sha256": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3100202518ee67a8c2f1d4d33026f2bfdeff95a28962806fbdcaba5ac7fd1faf"
     }
   }
