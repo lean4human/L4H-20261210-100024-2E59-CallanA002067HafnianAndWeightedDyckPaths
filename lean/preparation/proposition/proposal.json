@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ satisfy $a(0)=1$ and, for every $n\\ge 1$,\n$$\na(n)=\\sum_{k=0}^{n-1}\\binom{2n}{2k}\\,a(k)\\,a(n-k-1).\n$$",
+      "id": "source-sequence",
+      "lean_fragment": "def CallanA002067.IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 0 = 1 ∧ ∀ n : ℕ,\n    a (n + 1) = ∑ k ∈ Finset.range (n + 1),\n      Nat.choose (2 * (n + 1)) (2 * k) * a k * a (n - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H_n$ be the hafnian of the array $u(i,j)=i$ for $1\\le i<j\\le 2n$. Thus $H_n$ is the sum over all perfect matchings of $\\{1,\\ldots,2n\\}$, with each matching weighted by the product of $\\min(i,j)$ over its pairs $\\{i,j\\}$.",
+      "id": "hafnian-definition",
+      "lean_fragment": "noncomputable def CallanA002067.hafnian (n : ℕ) : ℕ := by\n  classical\n  exact ∑ M : (⊤ : SimpleGraph (Fin (2 * n))).Subgraph,\n    if M.IsPerfectMatching then\n      ∏ i : Fin (2 * n), ∏ j : Fin (2 * n),\n        if i < j ∧ M.Adj i j then i.val + 1 else 1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_n$ be the sum over all Dyck paths from $(0,0)$ to $(2n,0)$ with steps $(1,1)$ and $(1,-1)$ and nonnegative height throughout. The weight of a path $P$ is $\\prod_{j:\\,\\text{step }j\\text{ is up}} j\\,h_P(j)$, where $j$ is the one-based step index and $h_P(j)$ is the height immediately after step $j$.",
+      "id": "dyck-definition",
+      "lean_fragment": "def CallanA002067.prefixHeight (p : DyckWord) (j : ℕ) : ℕ :=\n  ((p.toList.take j).count DyckStep.U) - ((p.toList.take j).count DyckStep.D)\n\ndef CallanA002067.pathWeight (p : DyckWord) : ℕ :=\n  ∏ j ∈ (Finset.range p.toList.length).filter\n    (fun j => p.toList.getD j DyckStep.D = DyckStep.U),\n      (j + 1) * CallanA002067.prefixHeight p (j + 1)\n\nnoncomputable def CallanA002067.weightedDyckSum (n : ℕ) : ℕ :=\n  ∑ p : {p : DyckWord // p.semilength = n}, CallanA002067.pathWeight p.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the recurrence with its initial value has a solution",
+      "id": "existence",
+      "lean_fragment": "(∃ a : ℕ → ℕ, CallanA002067.IsSourceSequence a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the recurrence with its initial value has a solution and that every such solution satisfies $a(n)=H_n$ and $a(n)=D_n$ for every $n\\ge 0$.",
+      "id": "hafnian-equality",
+      "lean_fragment": "∀ n : ℕ, a n = CallanA002067.hafnian n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the recurrence with its initial value has a solution and that every such solution satisfies $a(n)=H_n$ and $a(n)=D_n$ for every $n\\ge 0$.",
+      "id": "dyck-equality",
+      "lean_fragment": "a n = CallanA002067.weightedDyckSum n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Empty products equal $1$. At $n=0$ the empty matching and the empty Dyck path each contribute weight $1$.",
+      "id": "empty-objects",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, CallanA002067.IsSourceSequence a) ∧\n    ∀ a : ℕ → ℕ, CallanA002067.IsSourceSequence a →\n      ∀ n : ℕ, a n = CallanA002067.hafnian n ∧ a n = CallanA002067.weightedDyckSum n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-045505d87d8cd02aeff4d16867c47c8a03669691",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states existence of a recurrence solution and both equalities for every solution and every natural index, including the two empty objects at zero.",
+      "credit": "David Callan posed the two conjectures in the COMMENTS of OEIS A002067 on 21 July 2017. The pinned TrureTuring theorem result provides the later formal proof of both.",
+      "motivation": "The same binomial recurrence can be interpreted by weighted perfect matchings and by weighted Dyck paths, relating two finite combinatorial sums to OEIS A002067.",
+      "statement": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ satisfy $a(0)=1$ and, for every $n\\ge 1$,\n$$\na(n)=\\sum_{k=0}^{n-1}\\binom{2n}{2k}\\,a(k)\\,a(n-k-1).\n$$\n\nLet $H_n$ be the hafnian of the array $u(i,j)=i$ for $1\\le i<j\\le 2n$. Thus $H_n$ is the sum over all perfect matchings of $\\{1,\\ldots,2n\\}$, with each matching weighted by the product of $\\min(i,j)$ over its pairs $\\{i,j\\}$.\n\nLet $D_n$ be the sum over all Dyck paths from $(0,0)$ to $(2n,0)$ with steps $(1,1)$ and $(1,-1)$ and nonnegative height throughout. The weight of a path $P$ is $\\prod_{j:\\,\\text{step }j\\text{ is up}} j\\,h_P(j)$, where $j$ is the one-based step index and $h_P(j)$ is the height immediately after step $j$.\n\nProve that the recurrence with its initial value has a solution and that every such solution satisfies $a(n)=H_n$ and $a(n)=D_n$ for every $n\\ge 0$.",
+      "title": "Callan’s A002067 Conjectures on the Hafnian and Weighted Dyck Paths"
+    },
+    "zh": {
+      "contribution": "冻结目标明确要求递推式连同初值有解，并要求每个解在每个自然数下标上同时满足两条等式，包含下标零的空匹配与空路径。",
+      "credit": "David Callan 于 2017 年 7 月 21 日在 OEIS A002067 的 COMMENTS 栏提出两条猜想。TrureTuring 固定提交中的 result 给出两条恒等式的形式化证明。",
+      "motivation": "同一个二项式递推数列可用加权完美匹配和加权 Dyck 路径解释，将两个有限组合求和与 OEIS A002067 联系起来。",
+      "statement": "设 $a:\\mathbb{N}\\to\\mathbb{N}$ 满足 $a(0)=1$，且对每个 $n\\ge 1$ 都有\n$$\na(n)=\\sum_{k=0}^{n-1}\\binom{2n}{2k}\\,a(k)\\,a(n-k-1).\n$$\n\n设 $H_n$ 为三角数组 $u(i,j)=i$（$1\\le i<j\\le 2n$）的哈夫尼安（hafnian）。它是 $\\{1,\\ldots,2n\\}$ 上所有完美匹配的权重之和，每个匹配的权重为其所有配对 $\\{i,j\\}$ 的 $\\min(i,j)$ 之积。\n\n设 $D_n$ 为从 $(0,0)$ 到 $(2n,0)$ 的所有 Dyck 路径的权重之和。每条路径只使用步长 $(1,1)$ 和 $(1,-1)$，全程高度非负。路径 $P$ 的权重为 $\\prod_{j:\\,\\text{第 }j\\text{ 步上升}} j\\,h_P(j)$，其中步序号 $j$ 从 $1$ 开始，$h_P(j)$ 是第 $j$ 步走完后的高度。\n\n证明这个递推式连同初值存在解，且对每个这样的解及每个 $n\\ge 0$，都有 $a(n)=H_n$ 和 $a(n)=D_n$。",
+      "title": "Callan 关于 OEIS A002067 的哈夫尼安与加权 Dyck 路径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100024-2E59-CallanA002067HafnianAndWeightedDyckPaths",
+  "review_scope": {
+    "boundary_cases": "The seed handles n = 0. The unique empty matching and empty Dyck word each contribute one by the empty-product convention, while the first recurrence sum contains only k = 0.",
+    "correspondence": {
+      "conclusion": "The recurrence has a solution, and every solution satisfies both positive equalities at every natural index, including zero.",
+      "correspondence": "The Lean index n + 1 is the positive source index, and the range n + 1 and the factor a(n - k) give the same bounds and term as the source equation. Zero-based vertex and step indices are converted to one-based labels.",
+      "definitions": "The target uses complete-graph perfect matchings with the smaller one-based label as edge weight, and Dyck words with products of one-based rise positions and heights after the rise.",
+      "hypotheses": "The domain is natural-valued sequences on the natural numbers. The sequence hypothesis gives a(0) = 1 and the binomial recurrence at every positive index.",
+      "reviewer": "site-review-Pyfsva_kTY-g9uPhzGA9cJW_AD47pf7JZe0NfyVGKFU",
+      "scope": "The frozen target combines the two consecutive conjectures from the same Callan comment. The stated path example and the position-plus-height observation explain the weights used in the second conjecture.",
+      "source_statement": "The OEIS heading and PARI definition fix the recurrence and the initial term. The two unnumbered paragraphs of Callan’s dated comment state the hafnian and Dyck path identities."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the recurrence and both combinatorial sums locally. The fixed TrureTuring result has matching definitions and a conclusion of the same shape.",
+    "domains": "The indices, vertex labels, heights, sequence values and weights are natural numbers. Matchings span Fin (2 * n), and paths are Dyck words of semilength n.",
+    "nonvacuity": "The existential conjunct demands a sequence satisfying the recurrence and seed. Each right-hand family also has an object at every natural index, using consecutive pairs and a rise-then-fall path.",
+    "preparer": "site-publication-045505d87d8cd02aeff4d16867c47c8a03669691",
+    "reviewer": "site-review-Pyfsva_kTY-g9uPhzGA9cJW_AD47pf7JZe0NfyVGKFU",
+    "source_sha256": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d",
+    "target_digest": "3100202518ee67a8c2f1d4d33026f2bfdeff95a28962806fbdcaba5ac7fd1faf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Callan"
+    ],
+    "locator": "A002067, COMMENTS, David Callan’s 21 July 2017 contribution, the two unnumbered paragraphs under “Conjectures” beginning “a(n) is the Hafnian” and “a(n) is the total weight of Dyck n-paths.” The entry heading gives the recurrence, and OFFSET, the first listed term and the PARI definition give the starting index and initial term.",
+    "path": "README.md",
+    "prior_credit": "David Callan proposed both identities in OEIS A002067 on 21 July 2017. TrureTuring contributors established both for all natural indices in D5.S3.Combinatorics.PerfectMatchings.CallanA002067Hafnian.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "045505d87d8cd02aeff4d16867c47c8a03669691",
+    "sha256": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d"
+  },
+  "source_digest": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d",
+  "sources": {
+    "README.md": {
+      "sha256": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef CallanA002067.IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 0 = 1 ∧ ∀ n : ℕ,\n    a (n + 1) = ∑ k ∈ Finset.range (n + 1),\n      Nat.choose (2 * (n + 1)) (2 * k) * a k * a (n - k)\n\nnoncomputable def CallanA002067.hafnian (n : ℕ) : ℕ := by\n  classical\n  exact ∑ M : (⊤ : SimpleGraph (Fin (2 * n))).Subgraph,\n    if M.IsPerfectMatching then\n      ∏ i : Fin (2 * n), ∏ j : Fin (2 * n),\n        if i < j ∧ M.Adj i j then i.val + 1 else 1\n    else 0\n\ndef CallanA002067.prefixHeight (p : DyckWord) (j : ℕ) : ℕ :=\n  ((p.toList.take j).count DyckStep.U) - ((p.toList.take j).count DyckStep.D)\n\ndef CallanA002067.pathWeight (p : DyckWord) : ℕ :=\n  ∏ j ∈ (Finset.range p.toList.length).filter\n    (fun j => p.toList.getD j DyckStep.D = DyckStep.U),\n      (j + 1) * CallanA002067.prefixHeight p (j + 1)\n\nnoncomputable def CallanA002067.weightedDyckSum (n : ℕ) : ℕ :=\n  ∑ p : {p : DyckWord // p.semilength = n}, CallanA002067.pathWeight p.val\n\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, CallanA002067.IsSourceSequence a) ∧\n    ∀ a : ℕ → ℕ, CallanA002067.IsSourceSequence a →\n      ∀ n : ℕ, a n = CallanA002067.hafnian n ∧ a n = CallanA002067.weightedDyckSum n\n",
+    "state": "preparing",
+    "target_digest": "3100202518ee67a8c2f1d4d33026f2bfdeff95a28962806fbdcaba5ac7fd1faf"
+  },
+  "target_id": "proposition"
+}
