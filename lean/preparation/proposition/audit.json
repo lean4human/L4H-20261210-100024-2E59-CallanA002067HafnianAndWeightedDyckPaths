@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the initial equation applies. At the first recurrence index there is just k = 0, and all subtractions in the sum stay in the naturals.",
+      "clause": "source-sequence",
+      "conclusion": "Writing the source index as N = n + 1 gives the coefficient choose(2N, 2k) and the final factor a(N - k - 1), with the same inclusive bounds for k.",
+      "definitions": "IsSourceSequence combines a 0 = 1 with the recurrence. Finset.range (n + 1) runs from zero through n and Nat.choose supplies the binomial coefficient.",
+      "dependencies": "The definition uses Mathlib natural-number arithmetic, Nat.choose and finite sums over Finset.range. OEIS supplies the recurrence and the seed.",
+      "hypotheses": "The conjuncts impose the single initial value and the displayed recurrence at every positive index. Every summand uses earlier terms of the same sequence.",
+      "nonvacuity": "Every recurrence step is a finite sum of products of previously determined natural numbers, and the target also requires existence of a total sequence.",
+      "quantifiers": "The domain is all natural-valued sequences on the naturals. The recurrence holds at every positive source index, written as n + 1 in Lean.",
+      "scope_and_credit": "The OEIS entry heading and its PARI definition supply the sequence. Callan’s dated comment proposes the two identifications with this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty vertex set the empty matching is perfect and its product is one. For two vertices the only perfect matching has edge weight one.",
+      "clause": "hafnian-definition",
+      "conclusion": "Each selected edge contributes the smaller one-based label, giving u(i,j) = i for source labels i < j. Other product entries contribute one and rejected subgraphs contribute zero.",
+      "definitions": "The complete simple graph on Fin (2 * n) represents the triangular array. Its one-based labels are i.val + 1 and are increasing with i.",
+      "dependencies": "Mathlib SimpleGraph.Subgraph, IsPerfectMatching and finite sums and products implement the unsigned hafnian weight on the source array.",
+      "hypotheses": "IsPerfectMatching selects spanning perfect matchings in the complete graph. The test i < j and adjacency selects the unique ascending orientation of each matched edge.",
+      "nonvacuity": "A complete graph on an even number of vertices has a perfect matching by pairing consecutive labels. At n = 0 this gives the empty matching.",
+      "quantifiers": "At each natural n the sum considers every perfect matching on the vertex set with 2n elements, and the product considers each of its edges.",
+      "scope_and_credit": "Callan’s first conjecture paragraph in OEIS A002067 fixes this array and describes the unsigned Pfaffian convention. The sum includes crossing matchings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty Dyck word has semilength zero and an empty product of one. For a nonempty path the product uses the full prefix through each upstep.",
+      "clause": "dyck-definition",
+      "conclusion": "The Lean factor (j + 1) * prefixHeight p (j + 1) multiplies the one-based position by the upper endpoint height of the same upstep.",
+      "definitions": "A Dyck word represents a nonnegative returning path with rises and falls. prefixHeight counts rises minus falls in the prefix taken after the selected step.",
+      "dependencies": "Mathlib DyckWord supplies the path condition. Finset.range bounds each index and getD filters U, while List.take and List.count compute the prefix height.",
+      "hypotheses": "Semilength n requires 2n steps and the Dyck word condition gives nonnegative prefixes and final height zero. The filter retains exactly the upsteps.",
+      "nonvacuity": "At each semilength the word of n rises followed by n falls supplies a Dyck path. Callan’s UUDUUDDD example gives the source factors 1, 4, 8 and 15.",
+      "quantifiers": "At each natural n the sum considers every Dyck word of semilength n. A word contributes a product over its upsteps at indices within its list.",
+      "scope_and_credit": "Callan’s second conjecture paragraph in OEIS A002067 gives the position and upper-height rule. The example weight 480 illustrates that same rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence obligation includes the initial value at index zero. All summands for index n + 1 refer to indices at most n.",
+      "clause": "existence",
+      "conclusion": "The formal goal has an explicit existence conjunct, corresponding to the frozen manuscript obligation to exhibit a solution to the recurrence with its initial value.",
+      "definitions": "CallanA002067.IsSourceSequence is the seed-and-recurrence predicate applied to the entire function that witnesses existence.",
+      "dependencies": "The existential statement uses the local recurrence predicate and Mathlib operations. The pinned result supplies a witness for the same predicate.",
+      "hypotheses": "The witness has value one at zero and satisfies all shifted recurrence equations. The seed and recurrence together determine the witness requirements.",
+      "nonvacuity": "A recursively defined natural-valued sequence is available because each step uses earlier indices. The explicit witness obligation connects the universal result to the named sequence.",
+      "quantifiers": "The first target conjunct existentially quantifies over all functions from the natural numbers to the natural numbers.",
+      "scope_and_credit": "The frozen target makes existence explicit for the sequence described by OEIS. The two combinatorial identifications are the assertions attributed to Callan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the initial value and the empty perfect matching both give one. The universal quantifier explicitly includes that index.",
+      "clause": "hafnian-equality",
+      "conclusion": "The positive equality a n = CallanA002067.hafnian n is the first conjunct at index n and asserts the identity posed in the first source paragraph.",
+      "definitions": "The left side evaluates the chosen recurrence solution. The right side sums weights of all complete-graph perfect matchings with the smaller label per edge.",
+      "dependencies": "The equality uses the local IsSourceSequence and hafnian definitions. The pinned result includes precisely this equality in its universal conclusion.",
+      "hypotheses": "The only premise of the implication is IsSourceSequence a, which binds the initial value and every positive-index recurrence equation.",
+      "nonvacuity": "The separate existence conjunct ensures that the universal implication applies to an actual sequence, and every even vertex set admits a perfect matching.",
+      "quantifiers": "For every function a from naturals to naturals satisfying the source recurrence, the first equality of the pair is asserted at every natural index.",
+      "scope_and_credit": "The original hafnian conjecture is David Callan’s. The pinned TrureTuring declaration independently supplies the formal proof of its full index range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty Dyck word is the sole path and contributes one, agreeing with a 0. All positive semilengths contribute through the same definition.",
+      "clause": "dyck-equality",
+      "conclusion": "The positive equality a n = CallanA002067.weightedDyckSum n is the second conjunct for the same a and n and matches the second source assertion.",
+      "definitions": "The left side evaluates a at n. The right side sums one-based position times upper-height products over all Dyck paths of semilength n.",
+      "dependencies": "The equality uses the local sequence and Dyck sum definitions. The pinned theorem includes source_eq_dyck for the same recurrence and index.",
+      "hypotheses": "The implication assumes IsSourceSequence a. Membership on the right is determined by semilength and the Mathlib Dyck word condition.",
+      "nonvacuity": "The sequence existence requirement supplies a value a n to compare, and the family of paths contains a rise-then-fall example at every semilength.",
+      "quantifiers": "For every natural-valued solution a of the source recurrence, the second equality of the pair holds at every natural index, including zero.",
+      "scope_and_credit": "The original weighted path conjecture is David Callan’s. The pinned TrureTuring declaration supplies the formal proof for every natural index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one subgraph and one perfect matching on the empty complete graph. The only Dyck word of semilength zero is the empty word.",
+      "clause": "empty-objects",
+      "conclusion": "The two zero-index identities compare a 0 with the matching weight sum and the path weight sum, each consisting of one term of weight one.",
+      "definitions": "The hafnian product takes place over the empty vertex set at n = 0. The Dyck product takes place over the empty step list at the same index.",
+      "dependencies": "The empty cases follow from Mathlib finite product conventions, the perfect matching predicate and the representation of Dyck words of semilength zero.",
+      "hypotheses": "The seed in IsSourceSequence gives a 0 = 1. The matching and path definitions permit empty instances and use the ordinary unit for empty products.",
+      "nonvacuity": "At zero the existence conjunct supplies a recurrence solution and each combinatorial sum has its unit-weight term, giving a well-defined boundary case.",
+      "quantifiers": "The identity quantifier runs over the naturals and therefore includes zero for each recurrence solution. At zero both index families have their empty object.",
+      "scope_and_credit": "The source starts at zero and lists one as its first term. The manuscript states the compatible empty-product convention and applies it to both of Callan’s identities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f90bbc374a53ac3e51c75fd33db421ef6a9b408cfbd5e1a40c1954c6fde8d59f",
+  "repository": "lean4human/L4H-20261210-100024-2E59-CallanA002067HafnianAndWeightedDyckPaths",
+  "reviewer_operation": "site-review-Pyfsva_kTY-g9uPhzGA9cJW_AD47pf7JZe0NfyVGKFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS heading, offset, first term and PARI definition fix the entire sequence. Both unnumbered conjectures in Callan’s 21 July 2017 comment appear in the frozen manuscript and Lean conclusion. The clauses cover the recurrence and seed, both combinatorial definitions, the explicit existence obligation, both universal equalities and the empty cases. The additional sentences in the comment give an example and explain a property of its step positions and heights.",
+  "source_digest": "f93c42646bbf6bf2bdb3d691bdb3094535781076447cdcde863e852b88d2600d",
+  "target_id": "proposition"
+}
